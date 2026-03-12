@@ -1,0 +1,45 @@
+Overall objective is to see if there is a correlation with letters and the personality
+attribute of thinking vs feeling.
+
+Experiment 1 was baseline and looked at sequence lengths of 25,50,100, and 200 letters.
+Experiment 2 increased the amount of hidden nodes in lstm to 200 from 100.
+Experiment 3 used same nn structure as experiment 2, but used a lower lr.
+Experiment 4 increased layers by having a expanding unit, "reasoning" unit (layers with same amount
+of nodes), and a "decision" unit.
+Experiment 5 used bidirectional lstm with same structure as 4.
+Experiment 6 used bidirectional lstm with same structure as 4, but increased hidden nodes of lstm 
+to 200.
+
+Observations: Experiment 4 seemed to produce the most significant results with 64% being reached with model
+trained on seqence length of 200. I'm now going to run experiments changing the nn architecture to more layers.
+I also want to use model with best performance through end of experiment to see if there is a more significant
+group structure by using pca and clustering and then comparing with original labels.
+
+Experiment 7 expanded "reasoning" by adding an extra layer in the middle of the model. 
+Experiment 8 kept same number of layers as experiments 1-6 but added nodes to the "expansion"
+     and increased nodes in "reasoning" and "deduction" layer.
+Experiment 9 added a expansion->reasoning->deduction step giving two "abstractions".
+
+Observations: No significant improvements were noticed. Next step will be to use the model saved or develop another
+model to do the pca and clustering experiment.
+
+------------------------------------------------------
+
+In experiment 10, used a pipeline that scaled the "compression" activations, pcaed the dims to 50, umaped the dims to 2,
+and separated the thinking and feeling classes using svc from sklearn.svm.
+
+Observations: After fitting pipeline on training set, the testing set was predicted off this pipeline to 55% accuracy, 54%
+precision, 87% recall, and 67% f1_score. I believe this shows there is structure with these two classes. In the next series of
+experiments, I'm going to concentrate on thinking and see what other attributes are most representative of its subtypes by using
+accuracy and f1 score. Eventually, I'm going to use a pipeline that first designates, feeling vs thinking, then if thinking was chosen,
+run it through second pipeline for its subtype.
+
+-------------------------------------------------
+
+In experiment 11-13, I used a pipeline to see if there was a clear pattern among people who are labeled as thinking attribute.
+I found that even though there was not any structure when looking at the subtypes with respect to thinking, I did find that
+thinking seemed to branch in all three cases. I hypothesize that feeling should be more consistent among these same subtypes.
+It would prove people labeled as feeling attribute use the keyboard in a similar way where as for thinking there is a divergence
+in how they use the keyboard.
+
+
